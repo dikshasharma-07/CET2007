@@ -18,7 +18,11 @@ namespace LoginMonitor.Rules
             Dictionary<string, int> failsInRow = new Dictionary<string, int>();
             List<string> findings = new List<string>();
 
-            foreach (LoginAttempt attempt in attempts)
+            // the login file is not always in time order, so I sort a copy by time first
+            List<LoginAttempt> inOrder = new List<LoginAttempt>(attempts);
+            inOrder.Sort();
+
+            foreach (LoginAttempt attempt in inOrder)
             {
                 if (!failsInRow.ContainsKey(attempt.Username))
                 {
