@@ -20,7 +20,7 @@ namespace LoginMonitor.Storage
         {
             if (!File.Exists(filePath))
             {
-                throw new LoginDataException("The file '" + filePath + "' was not found.");
+                throw new LoginDataException("The file '" + Path.GetFileName(filePath) + "' was not found.");
             }
 
             try
@@ -28,28 +28,28 @@ namespace LoginMonitor.Storage
                 string json = File.ReadAllText(filePath);
                 if (string.IsNullOrWhiteSpace(json))
                 {
-                    throw new LoginDataException("The file '" + filePath + "' is empty.");
+                    throw new LoginDataException("The file '" + Path.GetFileName(filePath) + "' is empty.");
                 }
 
                 List<T> items = JsonSerializer.Deserialize<List<T>>(json);
                 if (items == null)
                 {
-                    throw new LoginDataException("The file '" + filePath + "' has no data.");
+                    throw new LoginDataException("The file '" + Path.GetFileName(filePath) + "' has no data.");
                 }
                 return items;
             }
             catch (JsonException ex)
             {
                 // the text is not correct JSON (malformed data)
-                throw new LoginDataException("The file '" + filePath + "' is malformed: " + ex.Message, ex);
+                throw new LoginDataException("The file '" + Path.GetFileName(filePath) + "' is malformed: " + ex.Message, ex);
             }
             catch (IOException ex)
             {
-                throw new LoginDataException("The file '" + filePath + "' could not be read: " + ex.Message, ex);
+                throw new LoginDataException("The file '" + Path.GetFileName(filePath) + "' could not be read: " + ex.Message, ex);
             }
             catch (UnauthorizedAccessException ex)
             {
-                throw new LoginDataException("No permission to read '" + filePath + "'.", ex);
+                throw new LoginDataException("No permission to read '" + Path.GetFileName(filePath) + "'.", ex);
             }
         }
 
@@ -63,11 +63,11 @@ namespace LoginMonitor.Storage
             }
             catch (IOException ex)
             {
-                throw new LoginDataException("The file '" + filePath + "' could not be saved: " + ex.Message, ex);
+                throw new LoginDataException("The file '" + Path.GetFileName(filePath) + "' could not be saved: " + ex.Message, ex);
             }
             catch (UnauthorizedAccessException ex)
             {
-                throw new LoginDataException("No permission to write '" + filePath + "'.", ex);
+                throw new LoginDataException("No permission to write '" + Path.GetFileName(filePath) + "'.", ex);
             }
         }
     }
