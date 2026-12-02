@@ -1,0 +1,20 @@
+2026-12-02 19:32:03 | Program started.
+2026-12-02 19:32:03 | LOAD ERROR: The file 'missing.json' was not found.
+2026-12-02 19:32:03 | LOAD ERROR: The file 'sample_malformed.json' is malformed: Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $[1] | LineNumber: 3 | BytePositionInLine: 0.
+2026-12-02 19:32:03 | Invalid login record skipped (missing username, bad IP address or bad date).
+2026-12-02 19:32:03 | Invalid login record skipped (missing username, bad IP address or bad date).
+2026-12-02 19:32:03 | Loaded 2 login attempts (2 invalid skipped).
+2026-12-02 19:32:03 | Loaded 48 login attempts (0 invalid skipped).
+2026-12-02 19:32:03 | FLAGGED [Repeated failed logins] User 'bob' had 4 failed login attempts (3 or more is flagged).
+2026-12-02 19:32:03 | FLAGGED [Repeated failed logins] User 'carol' had 3 failed login attempts (3 or more is flagged).
+2026-12-02 19:32:03 | FLAGGED [Repeated failed logins] User 'eve' had 3 failed login attempts (3 or more is flagged).
+2026-12-02 19:32:03 | FLAGGED [Repeated failed logins] User 'frank' had 5 failed login attempts (3 or more is flagged).
+2026-12-02 19:32:03 | FLAGGED [Success after failed logins] User 'bob' logged in successfully at 2026-11-03 09:14:15 after 4 failed attempts in a row.
+2026-12-02 19:32:03 | FLAGGED [Success after failed logins] User 'eve' logged in successfully at 2026-11-03 14:05:00 after 3 failed attempts in a row.
+2026-12-02 19:32:03 | FLAGGED [Too many attempts from one IP] IP address 198.51.100.77 made 12 login attempts (more than 10 is flagged).
+2026-12-02 19:32:03 | Analysis finished: 7 suspicious activities found in 48 attempts.
+2026-12-02 19:32:03 | Search by username 'bob': 5 result(s).
+2026-12-02 19:32:03 | Search by IP '198.51.100.77': 12 result(s).
+2026-12-02 19:32:03 | Sorted 48 attempts by failed (descending).
+2026-12-02 19:32:03 | Sorted 48 attempts by username (ascending).
+2026-12-02 19:32:03 | Program closed.
