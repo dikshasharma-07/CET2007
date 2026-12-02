@@ -1,0 +1,6 @@
+[
+  { "Username": "alice", "Timestamp": "2026-11-03T08:55:00", "IpAddress": "192.168.1.10", "Successful": true },
+  { "Username": "", "Timestamp": "2026-11-03T09:10:05", "IpAddress": "203.0.113.50", "Successful": false },
+  { "Username": "bob", "Timestamp": "2026-11-03T09:11:20", "IpAddress": "not-an-ip", "Successful": false },
+  { "Username": "carol", "Timestamp": "2026-11-03T10:20:10", "IpAddress": "192.168.1.22", "Successful": false }
+]
